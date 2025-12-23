@@ -1,0 +1,102 @@
+<html>
+
+<head>
+	<title>Ujian Genap DPK</title>
+</head>
+
+<body>
+
+<script>
+	let kaos = 30000;
+	let kemeja = 50000;
+	let jaket = 75000;
+	let hoodie = 100000;
+	
+	let jumlahTransaksi = prompt("Jumlah Transaksi:")	
+	let dataTransaksi = [];
+
+	let totalTransaksi = 0;
+	let totalDiskon = 0;
+	
+		for (let d = 1; d <= jumlahTransaksi; d++) {
+		
+	let jenisBaju = prompt("Jenis Baju:");
+	let hargaSatuan = parseFloat(prompt("Harga Satuannya:"));
+	let jumlahBaju = parseFloat(prompt("Jumlah Baju yang Dibeli:"));
+	let sesiPembelian = prompt("Sesi Pembelian (Pagi/Siang/Malam)");
+	
+	const totalHargaTransaksi = hargaSatuan * jumlahBaju
+	let diskon = 0;
+	
+	//Ini Menunjukan Pembelian saat sesi pagi
+		if (sesiPembelian == "Pagi") {
+			if (jumlahBaju <= 10) {
+				diskon = 0;
+			} 
+			else if (jumlahBaju <= 20) {
+				let diskon1 = 10 * hargaSatuan * 0.05;
+				let sisa = (jumlahBaju - 10) * hargaSatuan * 0.10;
+				diskon = diskon1 + sisa;
+			} 
+			else {
+				let diskon1 = 10 * hargaSatuan * 0.05;
+				let diskon2 = 10 * hargaSatuan * 0.12;
+				let sisa = (jumlahBaju - 20) * hargaSatuan * 0.22;
+				diskon = diskon1 + diskon2 + sisa;
+			}
+
+		} 
+	//Ini menunjukan pembelian saat sesi malam
+		else if (sesiPembelian == "Malam") {
+			if (jumlahBaju <= 10) {
+				diskon = totalHargaTransaksi * 0.05;
+			} 
+			else if (jumlahBaju <= 20) {
+				let diskon1 = 10 * hargaSatuan * 0.10;
+				let sisa = (jumlahBaju - 10) * hargaSatuan * 0.18;
+				diskon = diskon1 + sisa;
+			} 
+			else {
+				let diskon1 = 10 * hargaSatuan * 0.15;
+				let diskon2 = 10 * hargaSatuan * 0.25;
+				let sisa = (jumlahBaju - 20) * hargaSatuan * 0.35;
+				diskon = diskon1 + diskon2 + sisa;
+			}
+
+		} 
+	//Ini menunjukan pembelian saat sesi malam
+		else {
+			diskon = 0;
+		}
+
+
+
+		let bayarTotal = totalHargaTransaksi - diskon;
+		
+		totalTransaksi += bayarTotal;
+		totalDiskon += diskon;
+		
+		dataTransaksi.push({TransaksiKe: d, jenisBaju, hargaSatuan, jumlahBaju, totalHarga : totalHargaTransaksi, diskon, totalBayar: bayarTotal})
+	
+console.log(`===Transaksi ke ${d}===`)
+console.log(`Jenis Baju : ${jenisBaju}`)
+console.log(`Harga Satuan : Rp ${hargaSatuan}`)
+console.log(`Jumlah Baju yang dibeli : ${jumlahBaju}`)
+console.log(`Sesi Pembelian : ${sesiPembelian}`)
+console.log(`Total Harga : Rp ${totalHargaTransaksi}`)
+console.log(`Diskon : Rp ${diskon}`)
+console.log(`Total Bayar : Rp ${bayarTotal}`)
+}
+
+console.log(`=== Rekap Akhir Penjualan ===`)
+console.log(`Total Transaksi : ${dataTransaksi.length}`)
+console.log(`Total Diskon : Rp ${totalDiskon}`)
+console.log(`Total Pendapatan : Rp ${totalTransaksi}`)
+console.log(`Rata-rata Pendapatan : Rp ${totalTransaksi / dataTransaksi.length}`)
+	
+</script>
+	
+</body>
+
+  
+</html>
